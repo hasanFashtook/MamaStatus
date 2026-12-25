@@ -23,10 +23,24 @@ public class MainActivity extends Activity {
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        list.setPadding(32, 32, 32, 32);
+        list.setPadding(dp(16), 0, dp(16), dp(24));
         ScrollView scroll = new ScrollView(this);
         scroll.addView(list);
-        setContentView(scroll);
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setBackgroundColor(Color.rgb(242, 244, 243));
+        TextView title = new TextView(this);
+        title.setText("حالات ماما 🌸");
+        title.setTextSize(28);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextColor(Color.WHITE);
+        title.setGravity(Gravity.CENTER);
+        title.setPadding(0, dp(20), 0, dp(20));
+        title.setBackground(round(Color.rgb(7, 94, 84), 0));
+        page.addView(title);
+        page.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        getWindow().setStatusBarColor(Color.rgb(5, 70, 62));
+        setContentView(page);
     }
 
     @Override protected void onResume() {
@@ -60,16 +74,39 @@ public class MainActivity extends Activity {
 
         List<ImageView> images = new ArrayList<>();
         for (File f : files) {
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setPadding(dp(10), dp(10), dp(10), 0);
+            card.setBackground(round(Color.WHITE, 24));
+            card.setElevation(dp(3));
+
+            FrameLayout frame = new FrameLayout(this);
+            frame.setBackground(round(Color.rgb(225, 229, 227), 18));
+            frame.setClipToOutline(true);
             ImageView img = new ImageView(this);
-            img.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            img.setOnClickListener(v -> preview(f));
-            list.addView(img, new LinearLayout.LayoutParams(-1, 700));
+            img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            frame.addView(img, new FrameLayout.LayoutParams(-1, -1));
+            if (isVideo(f)) {
+                TextView play = new TextView(this);
+                play.setText("▶");
+                play.setTextSize(32);
+                play.setTextColor(Color.WHITE);
+                play.setGravity(Gravity.CENTER);
+                play.setBackground(round(0x99000000, 40));
+                frame.addView(play, new FrameLayout.LayoutParams(dp(80), dp(80), Gravity.CENTER));
+            }
+            frame.setOnClickListener(v -> preview(f));
+            card.addView(frame, new LinearLayout.LayoutParams(-1, dp(320)));
             images.add(img);
-            if (isVideo(f)) text("▶ فيديو (اضغطي على الصورة لمشاهدته)");
+
             Button save = button("", null);
             mark(save, target(f).exists());
             save.setOnClickListener(v -> save(f, save));
-            list.addView(save);
+            card.addView(save);
+
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
+            p.setMargins(0, dp(16), 0, 0);
+            list.addView(card, p);
         }
         new Thread(() -> {
             for (int i = 0; i < files.size() && current == generation; i++) {
@@ -108,7 +145,7 @@ public class MainActivity extends Activity {
 
     private void mark(Button b, boolean saved) {
         b.setText(saved ? "✓ محفوظة" : "⬇ حفظ");
-        b.setBackgroundColor(saved ? Color.GRAY : Color.rgb(0, 110, 70));
+        b.setBackground(round(saved ? Color.rgb(110, 120, 116) : Color.rgb(0, 125, 90), 40));
     }
 
     private void preview(File f) {
@@ -135,11 +172,12 @@ public class MainActivity extends Activity {
         b.setText(label);
         b.setTextSize(28);
         b.setTextColor(Color.WHITE);
-        b.setBackgroundColor(Color.rgb(0, 80, 140));
-        b.setPadding(24, 36, 24, 36);
+        b.setBackground(round(Color.rgb(7, 94, 84), 40));
+        b.setStateListAnimator(null);
+        b.setPadding(dp(12), dp(16), dp(12), dp(16));
         b.setOnClickListener(action);
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.setMargins(0, 8, 0, 48);
+        p.setMargins(0, dp(10), 0, dp(10));
         b.setLayoutParams(p);
         return b;
     }
@@ -149,6 +187,17 @@ public class MainActivity extends Activity {
         t.setText(s);
         t.setTextSize(24);
         t.setGravity(Gravity.CENTER);
+        t.setTextColor(Color.rgb(40, 50, 46));
+        t.setPadding(0, dp(32), 0, dp(16));
         list.addView(t);
+    }
+
+    private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+    private android.graphics.drawable.GradientDrawable round(int color, int radius) {
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setColor(color);
+        d.setCornerRadius(dp(radius));
+        return d;
     }
 }
