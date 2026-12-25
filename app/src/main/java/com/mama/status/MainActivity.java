@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
         scroll.addView(list);
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setBackgroundColor(Color.rgb(242, 244, 243));
+        page.setBackgroundColor(Color.rgb(12, 16, 20));
         TextView title = new TextView(this);
         title.setText("حالات ماما 🌸");
         title.setTextSize(28);
@@ -36,10 +36,10 @@ public class MainActivity extends Activity {
         title.setTextColor(Color.WHITE);
         title.setGravity(Gravity.CENTER);
         title.setPadding(0, dp(20), 0, dp(20));
-        title.setBackground(round(Color.rgb(7, 94, 84), 0));
+        title.setBackground(round(Color.rgb(12, 16, 20), 0));
         page.addView(title);
         page.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-        getWindow().setStatusBarColor(Color.rgb(5, 70, 62));
+        getWindow().setStatusBarColor(Color.rgb(12, 16, 20));
         setContentView(page);
     }
 
@@ -77,11 +77,11 @@ public class MainActivity extends Activity {
             LinearLayout card = new LinearLayout(this);
             card.setOrientation(LinearLayout.VERTICAL);
             card.setPadding(dp(10), dp(10), dp(10), 0);
-            card.setBackground(round(Color.WHITE, 24));
+            card.setBackground(round(Color.rgb(28, 34, 39), 24));
             card.setElevation(dp(3));
 
             FrameLayout frame = new FrameLayout(this);
-            frame.setBackground(round(Color.rgb(225, 229, 227), 18));
+            frame.setBackground(round(Color.rgb(45, 52, 58), 18));
             frame.setClipToOutline(true);
             ImageView img = new ImageView(this);
             img.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -187,7 +187,7 @@ public class MainActivity extends Activity {
         t.setText(s);
         t.setTextSize(24);
         t.setGravity(Gravity.CENTER);
-        t.setTextColor(Color.rgb(40, 50, 46));
+        t.setTextColor(Color.rgb(235, 238, 240));
         t.setPadding(0, dp(32), 0, dp(16));
         list.addView(t);
     }

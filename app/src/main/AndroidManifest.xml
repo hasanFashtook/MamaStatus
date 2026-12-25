@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
-    <application android:label="حالات ماما" android:icon="@android:drawable/ic_menu_save"
-        android:supportsRtl="true" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+    <application android:label="حالات ماما" android:icon="@mipmap/ic_launcher"
+        android:supportsRtl="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
